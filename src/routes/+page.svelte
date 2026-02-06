@@ -138,15 +138,17 @@
 	});
 </script>
 
-<input type="range" min="0" max="1" step="0.01" oninput={changeGain} />
-<select id="mode-select" onchange={setMode}>
-	<option value="paddle">패들</option>
-	<option value="bug">버그</option>
-	<option value="manual">수동</option>
-</select>
 <div class="keys">
 	<button class="key">J</button>
 	<button class="key">K</button>
+</div>
+<div class="controls">
+	<input type="range" min="0" max="1" step="0.01" oninput={changeGain} />
+	<select id="mode-select" onchange={setMode}>
+		<option value="paddle">패들</option>
+		<option value="bug">버그</option>
+		<option value="manual">수동</option>
+	</select>
 </div>
 
 <style>
@@ -172,5 +174,16 @@
 	.active,
 	.key:active {
 		background-color: gray;
+	}
+
+	.controls {
+		display: flex;
+		justify-content: center;
+		margin-top: 20px;
+		gap: 20px;
+	}
+
+	.controls input[type='range'] {
+		width: 200px;
 	}
 </style>
